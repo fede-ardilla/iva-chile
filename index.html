@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0D47A1">
-<title>IVA Chile</title>
+<title>IVA MultiPaís</title>
 <style>
 :root {
+  color-scheme: light;
   --bg: #0D47A1; --card: #FFFFFF; --text: #FFFFFF; --text-sec: #BBDEFB;
   --text-dark: #333333; --text-muted: #666666; --accent: #FFC107;
   --neto: #0D47A1; --iva: #E53935; --total: #2E7D32;
@@ -14,12 +15,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #121212; --card: #1E1E1E; --text: #FFFFFF; --text-sec: #B0BEC5;
     --text-dark: #E0E0E0; --text-muted: #B0BEC5;
     --neto: #64B5F6; --iva: #EF5350; --total: #66BB6A; --border: #333;
   }
 }
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #121212; --card: #1E1E1E; --text: #FFFFFF; --text-sec: #B0BEC5;
   --text-dark: #E0E0E0; --text-muted: #B0BEC5;
   --neto: #64B5F6; --iva: #EF5350; --total: #66BB6A; --border: #333;
@@ -32,12 +35,19 @@ body {
 }
 .app { max-width: 500px; margin: 0 auto; padding: 16px 16px 40px; }
 header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-h1 { font-size: 24px; margin: 0; }
+h1 { font-size: 22px; margin: 0; }
 .theme-btn {
   background: var(--input-bg); border: none; color: var(--text);
   width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer;
 }
-.subtitle { color: var(--text-sec); font-size: 13px; margin: 0 0 20px; }
+.subtitle { color: var(--text-sec); font-size: 13px; margin: 0 0 16px; }
+.select-row { display: flex; gap: 10px; margin-bottom: 12px; }
+.select-group { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text-sec); }
+select {
+  width: 100%; padding: 10px 8px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text-dark); font-size: 14px; font-family: inherit;
+  outline: none;
+}
 .mode-toggle {
   display: flex; background: var(--input-bg); border-radius: 12px;
   padding: 4px; margin-bottom: 12px;
@@ -47,18 +57,20 @@ h1 { font-size: 24px; margin: 0; }
   padding: 10px; font-size: 14px; border-radius: 8px; cursor: pointer; font-family: inherit;
 }
 .mode-toggle button.active { background: var(--card); color: var(--text-dark); font-weight: 600; }
-.rate-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; }
+.rate-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; flex-wrap: wrap; }
 .rate-row input {
-  width: 70px; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+  width: 64px; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
   background: var(--card); color: var(--text-dark); font-size: 16px; text-align: center; font-family: inherit;
 }
+.rate-row select { width: 64px; padding: 8px 4px; text-align: center; }
+.rate-spacer { margin-left: auto; font-size: 12px; color: var(--text-sec); }
 .amount-input {
   width: 100%; padding: 20px; font-size: 30px; text-align: center;
   border-radius: 12px; border: 2px solid var(--text-sec);
   background: var(--input-bg); color: var(--text); font-weight: 600;
   outline: none; margin-bottom: 12px; font-family: inherit;
 }
-.amount-input::placeholder { color: var(--text-sec); opacity: 0.6; }
+.amount-input::placeholder { color: var(--text-sec); opacity: 0.6; font-size: 16px; font-weight: 400; }
 .btn-row { display: flex; gap: 12px; margin-bottom: 20px; }
 .btn {
   flex: 1; padding: 12px; border: none; border-radius: 10px;
@@ -78,6 +90,7 @@ h1 { font-size: 24px; margin: 0; }
 }
 .result-value {
   font-size: 26px; font-weight: 700; cursor: pointer; user-select: all; display: inline-block;
+  word-break: break-all;
 }
 .result-value.neto { color: var(--neto); }
 .result-value.iva { color: var(--iva); font-size: 22px; }
@@ -104,10 +117,21 @@ h1 { font-size: 24px; margin: 0; }
 <body>
 <div class="app">
   <header>
-    <h1>🇨🇱 IVA Chile</h1>
+    <h1>🧾 IVA MultiPaís</h1>
     <button class="theme-btn" id="themeBtn">🌙</button>
   </header>
-  <p class="subtitle">Calcula el IVA chileno al instante</p>
+  <p class="subtitle">Chile y otros países • Decimales configurables</p>
+
+  <div class="select-row">
+    <div class="select-group">
+      <label for="country">País / Región</label>
+      <select id="country"></select>
+    </div>
+    <div class="select-group">
+      <label for="currency">Moneda</label>
+      <select id="currency"></select>
+    </div>
+  </div>
 
   <div class="mode-toggle">
     <button id="modeCon" class="active">Con IVA → Neto</button>
@@ -118,6 +142,16 @@ h1 { font-size: 24px; margin: 0; }
     <label for="rate">Tasa IVA:</label>
     <input type="number" id="rate" value="19" min="0" max="100" step="0.1" inputmode="decimal">
     <span>%</span>
+    <span class="rate-spacer">Decimales:</span>
+    <select id="decimals">
+      <option value="0">0</option>
+      <option value="1">1</option>
+      <option value="2" selected>2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+    </select>
   </div>
 
   <input type="text" id="amount" class="amount-input" placeholder="11900 o 11900,50" inputmode="decimal">
@@ -153,28 +187,81 @@ h1 { font-size: 24px; margin: 0; }
 (function() {
   const $ = id => document.getElementById(id);
   const KEY = "iva_chile_v1", MAX = 20;
-  const fmt = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const COUNTRIES = [
+    { code: "CL", name: "🇨🇱 Chile", rate: 19, cur: "CLP", locale: "es-CL" },
+    { code: "AR", name: "🇦🇷 Argentina", rate: 21, cur: "ARS", locale: "es-AR" },
+    { code: "MX", name: "🇲🇽 México", rate: 16, cur: "MXN", locale: "es-MX" },
+    { code: "CO", name: "🇨🇴 Colombia", rate: 19, cur: "COP", locale: "es-CO" },
+    { code: "PE", name: "🇵🇪 Perú", rate: 18, cur: "PEN", locale: "es-PE" },
+    { code: "ES", name: "🇪🇸 España", rate: 21, cur: "EUR", locale: "es-ES" },
+    { code: "UY", name: "🇺🇾 Uruguay", rate: 22, cur: "UYU", locale: "es-UY" },
+    { code: "PY", name: "🇵🇾 Paraguay", rate: 10, cur: "PYG", locale: "es-PY" },
+    { code: "BO", name: "🇧🇴 Bolivia", rate: 13, cur: "BOB", locale: "es-BO" },
+    { code: "BR", name: "🇧🇷 Brasil", rate: 17, cur: "BRL", locale: "pt-BR" },
+    { code: "EC", name: "🇪🇨 Ecuador", rate: 15, cur: "USD", locale: "es-EC" },
+    { code: "VE", name: "🇻🇪 Venezuela", rate: 16, cur: "VES", locale: "es-VE" },
+    { code: "CR", name: "🇨🇷 Costa Rica", rate: 13, cur: "CRC", locale: "es-CR" },
+    { code: "PA", name: "🇵🇦 Panamá", rate: 7, cur: "PAB", locale: "es-PA" },
+    { code: "GT", name: "🇬🇹 Guatemala", rate: 12, cur: "GTQ", locale: "es-GT" },
+    { code: "DO", name: "🇩🇴 Rep. Dominicana", rate: 18, cur: "DOP", locale: "es-DO" },
+    { code: "US", name: "🇺🇸 EE.UU. (ref. 7%)", rate: 7, cur: "USD", locale: "en-US" },
+    { code: "OTRO", name: "🌐 Personalizado", rate: 19, cur: "USD", locale: "es-CL" }
+  ];
+  const CURRENCIES = ["CLP","ARS","MXN","COP","PEN","EUR","UYU","PYG","BOB","BRL","USD","VES","CRC","PAB","GTQ","DOP"];
+
   let sysDark = location.search.indexOf("sysdark=1") >= 0;
 
   let state = (() => {
+    const base = { countryCode: "CL", tasa: 19, cur: "CLP", locale: "es-CL", decimals: 2, modo: "con", history: [], theme: "auto" };
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && typeof s === "object") return {
-        tasa: typeof s.tasa === "number" ? s.tasa : 19,
-        modo: s.modo === "sin" ? "sin" : "con",
-        history: Array.isArray(s.history) ? s.history : [],
-        theme: s.theme === "dark" || s.theme === "light" ? s.theme : "auto"
-      };
+      if (s && typeof s === "object") {
+        return Object.assign(base, {
+          countryCode: typeof s.countryCode === "string" ? s.countryCode : "CL",
+          tasa: typeof s.tasa === "number" ? s.tasa : 19,
+          cur: typeof s.cur === "string" ? s.cur : "CLP",
+          locale: typeof s.locale === "string" ? s.locale : "es-CL",
+          decimals: typeof s.decimals === "number" ? s.decimals : 2,
+          modo: s.modo === "sin" ? "sin" : "con",
+          history: Array.isArray(s.history) ? s.history : [],
+          theme: s.theme === "dark" || s.theme === "light" ? s.theme : "auto"
+        });
+      }
     } catch(e) {}
-    return { tasa: 19, modo: "con", history: [], theme: "auto" };
+    return base;
   })();
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
+
   let toastTimer;
   function showToast(msg) {
     const t = $("toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
   }
+
+  function clampDec(n) {
+    n = parseInt(n, 10);
+    if (isNaN(n)) return 2;
+    return Math.max(0, Math.min(6, n));
+  }
+  function getFormatter() {
+    const dec = clampDec(state.decimals);
+    try {
+      return new Intl.NumberFormat(state.locale || "es-CL", {
+        style: "currency",
+        currency: state.cur || "CLP",
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    } catch(e) {
+      return new Intl.NumberFormat("es-CL", {
+        style: "currency", currency: "CLP",
+        minimumFractionDigits: dec, maximumFractionDigits: dec
+      });
+    }
+  }
+
   function isDarkNow() {
     return state.theme === "dark" || (state.theme === "auto" && (sysDark || matchMedia("(prefers-color-scheme: dark)").matches));
   }
@@ -197,23 +284,53 @@ h1 { font-size: 24px; margin: 0; }
   function parseMonto(str) {
     let s = (str || "").trim().replace(/\s/g, "").replace(/\$/g, "");
     if (!s) return NaN;
-    const lc = s.lastIndexOf(","), ld = s.lastIndexOf(".");
-    if (lc > -1 && ld > -1) {
+    const hasComma = s.includes(","), hasDot = s.includes(".");
+    if (hasComma && hasDot) {
+      const lc = s.lastIndexOf(","), ld = s.lastIndexOf(".");
       if (lc > ld) s = s.replace(/\./g, "").replace(",", ".");
       else s = s.replace(/,/g, "");
-    } else if (lc > -1) {
-      if ((s.match(/,/g) || []).length === 1) s = s.replace(",", ".");
-      else s = s.replace(/,/g, "");
-    } else if (ld > -1) {
-      const dots = (s.match(/\./g) || []).length;
-      if (dots > 1) s = s.replace(/\./g, "");
-      else {
-        const p = s.split("."), b = p[0], a = p[1] || "";
-        if (a.length === 3 && /^\d{1,3}$/.test(b) && b !== "0") s = b + a;
-      }
+    } else if (hasComma) {
+      const count = (s.match(/,/g) || []).length;
+      s = (count === 1) ? s.replace(",", ".") : s.replace(/,/g, "");
+    } else if (hasDot) {
+      const count = (s.match(/\./g) || []).length;
+      if (count > 1) s = s.replace(/\./g, "");
     }
     const n = parseFloat(s);
     return isNaN(n) ? NaN : n;
+  }
+
+  function populateSelects() {
+    const cSel = $("country");
+    COUNTRIES.forEach(c => {
+      const o = document.createElement("option");
+      o.value = c.code;
+      o.textContent = c.name + " (" + c.rate + "%)";
+      cSel.appendChild(o);
+    });
+    const curSel = $("currency");
+    CURRENCIES.forEach(cur => {
+      const o = document.createElement("option");
+      o.value = cur;
+      o.textContent = cur;
+      curSel.appendChild(o);
+    });
+  }
+
+  function countryByCode(code) {
+    return COUNTRIES.find(c => c.code === code) || COUNTRIES[0];
+  }
+
+  function syncUIFromState() {
+    const c = countryByCode(state.countryCode);
+    $("country").value = c.code;
+    if (!CURRENCIES.includes(state.cur)) state.cur = c.cur;
+    $("currency").value = state.cur;
+    $("rate").value = String(state.tasa).replace(".", ",");
+    $("decimals").value = String(clampDec(state.decimals));
+    $("modeCon").classList.toggle("active", state.modo === "con");
+    $("modeSin").classList.toggle("active", state.modo === "sin");
+    $("amount").placeholder = state.modo === "con" ? "11900 o 11900,50" : "10000 o 10000,50";
   }
 
   function calcular() {
@@ -222,17 +339,23 @@ h1 { font-size: 24px; margin: 0; }
     if (isNaN(tasa) || tasa < 0 || tasa > 100) tasa = 19;
     $("ivaLabel").textContent = "IVA (" + String(tasa).replace(".", ",") + "%)";
     if (isNaN(amount) || amount < 0) {
-      $("rNeto").textContent = "—"; $("rIva").textContent = "—"; $("rTotal").textContent = "—";
+      $("rNeto").textContent = "—";
+      $("rIva").textContent = "—";
+      $("rTotal").textContent = "—";
       return;
     }
     const f = 1 + tasa / 100;
     let neto, iva, total;
     if (state.modo === "con") { neto = amount / f; iva = amount - neto; total = amount; }
     else { neto = amount; iva = amount * tasa / 100; total = amount + iva; }
+    const fmt = getFormatter();
     $("rNeto").textContent = fmt.format(neto);
     $("rIva").textContent = fmt.format(iva);
     $("rTotal").textContent = fmt.format(total);
-    clearTimeout(calcular._t); calcular._t = setTimeout(saveHist, 1500);
+
+    clearTimeout(calcular._t);
+    calcular._t = setTimeout(saveHist, 1500);
+
     clearTimeout(calcular._w);
     calcular._w = setTimeout(() => {
       if (window.AndroidBridge && window.AndroidBridge.updateWidget && $("rNeto").textContent !== "—") {
@@ -247,27 +370,42 @@ h1 { font-size: 24px; margin: 0; }
     if ($("rNeto").textContent === "—") return;
     let tasa = parseMonto($("rate").value);
     if (isNaN(tasa) || tasa < 0 || tasa > 100) tasa = 19;
-    const entry = { amount: amount, tasa: tasa, modo: state.modo, neto: $("rNeto").textContent, iva: $("rIva").textContent, total: $("rTotal").textContent };
+    const entry = {
+      amount: amount, tasa: tasa, modo: state.modo,
+      neto: $("rNeto").textContent, iva: $("rIva").textContent, total: $("rTotal").textContent,
+      countryCode: state.countryCode, cur: state.cur, locale: state.locale, decimals: clampDec(state.decimals)
+    };
     const last = state.history[0];
-    if (last && last.amount === entry.amount && last.tasa === entry.tasa && last.modo === entry.modo) return;
+    if (last && last.amount === entry.amount && last.tasa === entry.tasa && last.modo === entry.modo && last.cur === entry.cur && last.decimals === entry.decimals) return;
     state.history.unshift(entry);
     if (state.history.length > MAX) state.history.length = MAX;
     save(); renderHist();
   }
 
   function renderHist() {
-    const list = $("historyList"); list.innerHTML = "";
+    const list = $("historyList");
+    list.innerHTML = "";
     if (state.history.length === 0) { $("historyEmpty").style.display = "block"; return; }
     $("historyEmpty").style.display = "none";
     state.history.forEach(e => {
       const div = document.createElement("div");
       div.className = "history-item";
-      div.innerHTML = '<div class="hi-header">' + (e.modo === "con" ? "Con IVA" : "Sin IVA") + " → " + e.amount + " (" + String(e.tasa).replace(".", ",") + "%)</div>" +
+      const c = countryByCode(e.countryCode || "CL");
+      const flag = c.name.split(" ")[0];
+      const cur = e.cur || "CLP";
+      const dec = typeof e.decimals === "number" ? e.decimals : 2;
+      div.innerHTML = '<div class="hi-header">' + flag + " " + (e.modo === "con" ? "Con IVA" : "Sin IVA") + " → " + e.amount + " (" + String(e.tasa).replace(".", ",") + "% • " + cur + " • " + dec + " dec)</div>" +
         '<div class="hi-detail">Neto: ' + e.neto + " • IVA: " + e.iva + " • Total: " + e.total + "</div>";
       div.addEventListener("click", () => {
+        if (e.countryCode) state.countryCode = e.countryCode;
+        if (e.cur) state.cur = e.cur;
+        if (e.locale) state.locale = e.locale;
+        if (typeof e.decimals === "number") state.decimals = e.decimals;
+        if (typeof e.tasa === "number") state.tasa = e.tasa;
         $("rate").value = String(e.tasa).replace(".", ",");
         $("amount").value = e.amount;
         setMode(e.modo);
+        syncUIFromState();
         calcular();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -282,44 +420,70 @@ h1 { font-size: 24px; margin: 0; }
     $("amount").placeholder = m === "con" ? "11900 o 11900,50" : "10000 o 10000,50";
     calcular();
   }
+
+  // Eventos
+  $("country").addEventListener("change", () => {
+    const c = countryByCode($("country").value);
+    state.countryCode = c.code;
+    state.tasa = c.rate;
+    state.cur = c.cur;
+    state.locale = c.locale;
+    save();
+    syncUIFromState();
+    calcular();
+  });
+
+  $("currency").addEventListener("change", () => {
+    state.cur = $("currency").value;
+    save();
+    calcular();
+  });
+
+  $("decimals").addEventListener("change", () => {
+    state.decimals = clampDec($("decimals").value);
+    save();
+    calcular();
+  });
+
+  $("rate").addEventListener("input", () => {
+    const t = parseMonto($("rate").value);
+    if (!isNaN(t) && t >= 0 && t <= 100) {
+      state.tasa = t;
+      const c = countryByCode(state.countryCode);
+      if (c && Math.abs(c.rate - t) > 0.0001) state.countryCode = "OTRO";
+      $("country").value = state.countryCode;
+      save();
+    }
+    calcular();
+  });
+
   $("modeCon").addEventListener("click", () => setMode("con"));
   $("modeSin").addEventListener("click", () => setMode("sin"));
   $("amount").addEventListener("input", calcular);
-  $("rate").addEventListener("input", () => {
-    const t = parseMonto($("rate").value);
-    if (!isNaN(t) && t >= 0 && t <= 100) { state.tasa = t; save(); }
-    calcular();
-  });
 
   async function copyText(t) {
     if (!t || t === "—") return;
     try {
       if (navigator.clipboard) await navigator.clipboard.writeText(t);
       else {
-        const ta = document.createElement("textarea"); ta.value = t;
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+        const ta = document.createElement("textarea");
+        ta.value = t; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
       }
       showToast("Copiado: " + t);
     } catch(e) { showToast("No se pudo copiar"); }
   }
   ["rNeto", "rIva", "rTotal"].forEach(id => $(id).addEventListener("click", () => copyText($(id).textContent)));
+
   $("clearBtn").addEventListener("click", () => { $("amount").value = ""; calcular(); $("amount").focus(); });
+
   $("shareBtn").addEventListener("click", async () => {
     if ($("rNeto").textContent === "—") { showToast("Ingresa un monto primero"); return; }
-    const msg = "🧾 Cálculo IVA Chile\nMonto (" + (state.modo === "con" ? "CON" : "SIN") + " IVA): " + $("amount").value +
-      "\nTasa: " + $("rate").value + "%\n─────────────\nNeto: " + $("rNeto").textContent +
-      "\nIVA: " + $("rIva").textContent + "\nTotal: " + $("rTotal").textContent + "\n— IVA Chile 🇨🇱";
-    if (window.AndroidBridge && window.AndroidBridge.share) window.AndroidBridge.share(msg);
-    else if (navigator.share) { try { await navigator.share({ title: "IVA Chile", text: msg }); } catch(e) {} }
-    else await copyText(msg);
-  });
-
-  $("rate").value = String(state.tasa).replace(".", ",");
-  setMode(state.modo);
-  applyTheme();
-  renderHist();
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (state.theme === "auto") applyTheme(); });
-})();
-</script>
-</body>
-</html>
+    const c = countryByCode(state.countryCode);
+    const msg = "🧾 Cálculo IVA\nPaís: " + c.name +
+      "\nMoneda: " + state.cur + " • Decimales: " + clampDec(state.decimals) +
+      "\nMonto (" + (state.modo === "con" ? "CON IVA" : "SIN IVA") + "): " + $("amount").value +
+      "\nTasa: " + $("rate").value + "%" +
+      "\n─────────────\nNeto: " + $("rNeto").textContent +
+      "\nIVA: " + $("rIva").textContent +
+      "\nTotal: " + $("rT
