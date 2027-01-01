@@ -6,112 +6,48 @@
 <meta name="theme-color" content="#0D47A1">
 <title>IVA MultiPaís</title>
 <style>
-:root {
-  color-scheme: light;
-  --bg: #0D47A1; --card: #FFFFFF; --text: #FFFFFF; --text-sec: #BBDEFB;
-  --text-dark: #333333; --text-muted: #666666; --accent: #FFC107;
-  --neto: #0D47A1; --iva: #E53935; --total: #2E7D32;
-  --border: #e0e0e0; --input-bg: rgba(255,255,255,0.15);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #121212; --card: #1E1E1E; --text: #FFFFFF; --text-sec: #B0BEC5;
-    --text-dark: #E0E0E0; --text-muted: #B0BEC5;
-    --neto: #64B5F6; --iva: #EF5350; --total: #66BB6A; --border: #333;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #121212; --card: #1E1E1E; --text: #FFFFFF; --text-sec: #B0BEC5;
-  --text-dark: #E0E0E0; --text-muted: #B0BEC5;
-  --neto: #64B5F6; --iva: #EF5350; --total: #66BB6A; --border: #333;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body {
-  margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); min-height: 100vh;
-  transition: background 0.3s;
-}
-.app { max-width: 500px; margin: 0 auto; padding: 16px 16px 40px; }
-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-h1 { font-size: 22px; margin: 0; }
-.theme-btn {
-  background: var(--input-bg); border: none; color: var(--text);
-  width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer;
-}
-.subtitle { color: var(--text-sec); font-size: 13px; margin: 0 0 16px; }
-.select-row { display: flex; gap: 10px; margin-bottom: 12px; }
-.select-group { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text-sec); }
-select {
-  width: 100%; padding: 10px 8px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--card); color: var(--text-dark); font-size: 14px; font-family: inherit;
-  outline: none;
-}
-.mode-toggle {
-  display: flex; background: var(--input-bg); border-radius: 12px;
-  padding: 4px; margin-bottom: 12px;
-}
-.mode-toggle button {
-  flex: 1; background: transparent; border: none; color: var(--text);
-  padding: 10px; font-size: 14px; border-radius: 8px; cursor: pointer; font-family: inherit;
-}
-.mode-toggle button.active { background: var(--card); color: var(--text-dark); font-weight: 600; }
-.rate-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; flex-wrap: wrap; }
-.rate-row input {
-  width: 64px; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--card); color: var(--text-dark); font-size: 16px; text-align: center; font-family: inherit;
-}
-.rate-row select { width: 64px; padding: 8px 4px; text-align: center; }
-.rate-spacer { margin-left: auto; font-size: 12px; color: var(--text-sec); }
-.amount-input {
-  width: 100%; padding: 20px; font-size: 30px; text-align: center;
-  border-radius: 12px; border: 2px solid var(--text-sec);
-  background: var(--input-bg); color: var(--text); font-weight: 600;
-  outline: none; margin-bottom: 12px; font-family: inherit;
-}
-.amount-input::placeholder { color: var(--text-sec); opacity: 0.6; font-size: 16px; font-weight: 400; }
-.btn-row { display: flex; gap: 12px; margin-bottom: 20px; }
-.btn {
-  flex: 1; padding: 12px; border: none; border-radius: 10px;
-  font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
-}
-.btn-clear { background: var(--accent); color: #000; }
-.btn-share { background: #4CAF50; color: white; }
-.card {
-  background: var(--card); border-radius: 16px; padding: 20px;
-  margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-.result { margin-bottom: 16px; }
-.result:last-child { margin-bottom: 0; }
-.result-label {
-  font-size: 11px; color: var(--text-muted); letter-spacing: 0.15em;
-  text-transform: uppercase; margin-bottom: 4px;
-}
-.result-value {
-  font-size: 26px; font-weight: 700; cursor: pointer; user-select: all; display: inline-block;
-  word-break: break-all;
-}
-.result-value.neto { color: var(--neto); }
-.result-value.iva { color: var(--iva); font-size: 22px; }
-.result-value.total { color: var(--total); font-size: 22px; }
-.hint { font-size: 10px; color: var(--text-muted); margin-top: 12px; }
-.history-title { font-size: 16px; font-weight: 700; margin: 20px 0 8px; }
-.history-empty { color: var(--text-sec); font-style: italic; font-size: 13px; }
-.history-list { display: flex; flex-direction: column; gap: 8px; }
-.history-item {
-  background: var(--card); border-radius: 12px; padding: 12px;
-  cursor: pointer; font-size: 13px; color: var(--text-dark);
-}
-.history-item .hi-header { font-weight: 600; margin-bottom: 4px; color: var(--neto); }
-.history-item .hi-detail { font-size: 12px; color: var(--text-muted); }
-.toast {
-  position: fixed; bottom: 20px; left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background: #333; color: white; padding: 12px 20px;
-  border-radius: 8px; font-size: 14px; transition: transform 0.3s; z-index: 1000;
-}
-.toast.show { transform: translateX(-50%) translateY(0); }
+:root{color-scheme:light;--bg:#0D47A1;--card:#fff;--tx:#fff;--sec:#BBDEFB;--dk:#333;--mut:#666;--acc:#FFC107;--neto:#0D47A1;--iva:#E53935;--tot:#2E7D32;--bd:#e0e0e0;--in:rgba(255,255,255,.15)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121212;--card:#1E1E1E;--tx:#fff;--sec:#B0BEC5;--dk:#E0E0E0;--mut:#B0BEC5;--neto:#64B5F6;--iva:#EF5350;--tot:#66BB6A;--bd:#333}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121212;--card:#1E1E1E;--tx:#fff;--sec:#B0BEC5;--dk:#E0E0E0;--mut:#B0BEC5;--neto:#64B5F6;--iva:#EF5350;--tot:#66BB6A;--bd:#333}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:background .3s}
+.app{max-width:500px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+h1{font-size:22px;margin:0}
+.theme-btn{background:var(--in);border:none;color:var(--tx);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.subtitle{color:var(--sec);font-size:13px;margin:0 0 16px}
+.select-row{display:flex;gap:10px;margin-bottom:12px}
+.select-group{flex:1;display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--sec)}
+select{width:100%;padding:10px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--dk);font-size:14px;font-family:inherit;outline:none}
+.mode-toggle{display:flex;background:var(--in);border-radius:12px;padding:4px;margin-bottom:12px}
+.mode-toggle button{flex:1;background:transparent;border:none;color:var(--tx);padding:10px;font-size:14px;border-radius:8px;cursor:pointer;font-family:inherit}
+.mode-toggle button.active{background:var(--card);color:var(--dk);font-weight:600}
+.rate-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;flex-wrap:wrap}
+.rate-row input{width:64px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--dk);font-size:16px;text-align:center;font-family:inherit}
+.rate-spacer{margin-left:auto;font-size:12px;color:var(--sec)}
+.amount-input{width:100%;padding:20px;font-size:30px;text-align:center;border-radius:12px;border:2px solid var(--sec);background:var(--in);color:var(--tx);font-weight:600;outline:none;margin-bottom:12px;font-family:inherit}
+.amount-input::placeholder{color:var(--sec);opacity:.6;font-size:16px;font-weight:400}
+.btn-row{display:flex;gap:12px;margin-bottom:20px}
+.btn{flex:1;padding:12px;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-clear{background:var(--acc);color:#000}
+.btn-share{background:#4CAF50;color:#fff}
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.result{margin-bottom:16px}
+.result:last-child{margin-bottom:0}
+.result-label{font-size:11px;color:var(--mut);letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.result-value{font-size:26px;font-weight:700;cursor:pointer;user-select:all;display:inline-block;word-break:break-all}
+.result-value.neto{color:var(--neto)}
+.result-value.iva{color:var(--iva);font-size:22px}
+.result-value.total{color:var(--tot);font-size:22px}
+.hint{font-size:10px;color:var(--mut);margin-top:12px}
+.history-title{font-size:16px;font-weight:700;margin:20px 0 8px}
+.history-empty{color:var(--sec);font-style:italic;font-size:13px}
+.history-list{display:flex;flex-direction:column;gap:8px}
+.history-item{background:var(--card);border-radius:12px;padding:12px;cursor:pointer;font-size:13px;color:var(--dk)}
+.history-item .hi-header{font-weight:600;margin-bottom:4px;color:var(--neto)}
+.history-item .hi-detail{font-size:12px;color:var(--mut)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:#333;color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;transition:transform .3s;z-index:1000}
+.toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -120,16 +56,52 @@ select {
     <h1>🧾 IVA MultiPaís</h1>
     <button class="theme-btn" id="themeBtn">🌙</button>
   </header>
-  <p class="subtitle">Chile y otros países • Decimales configurables</p>
+  <p class="subtitle" id="subtitle">Chile y otros países • Decimales configurables</p>
 
   <div class="select-row">
     <div class="select-group">
       <label for="country">País / Región</label>
-      <select id="country"></select>
+      <select id="country">
+        <option value="CL|19|CLP|es-CL" selected>🇨🇱 Chile (19%)</option>
+        <option value="AR|21|ARS|es-AR">🇦🇷 Argentina (21%)</option>
+        <option value="MX|16|MXN|es-MX">🇲🇽 México (16%)</option>
+        <option value="CO|19|COP|es-CO">🇨🇴 Colombia (19%)</option>
+        <option value="PE|18|PEN|es-PE">🇵🇪 Perú (18%)</option>
+        <option value="ES|21|EUR|es-ES">🇪🇸 España (21%)</option>
+        <option value="UY|22|UYU|es-UY">🇺🇾 Uruguay (22%)</option>
+        <option value="PY|10|PYG|es-PY">🇵🇾 Paraguay (10%)</option>
+        <option value="BO|13|BOB|es-BO">🇧🇴 Bolivia (13%)</option>
+        <option value="BR|17|BRL|pt-BR">🇧🇷 Brasil (17%)</option>
+        <option value="EC|15|USD|es-EC">🇪🇨 Ecuador (15%)</option>
+        <option value="VE|16|VES|es-VE">🇻🇪 Venezuela (16%)</option>
+        <option value="CR|13|CRC|es-CR">🇨🇷 Costa Rica (13%)</option>
+        <option value="PA|7|PAB|es-PA">🇵🇦 Panamá (7%)</option>
+        <option value="GT|12|GTQ|es-GT">🇬🇹 Guatemala (12%)</option>
+        <option value="DO|18|DOP|es-DO">🇩🇴 Rep. Dominicana (18%)</option>
+        <option value="US|7|USD|en-US">🇺🇸 EE.UU. (ref. 7%)</option>
+        <option value="OTRO|19|USD|es-CL">🌐 Personalizado</option>
+      </select>
     </div>
     <div class="select-group">
       <label for="currency">Moneda</label>
-      <select id="currency"></select>
+      <select id="currency">
+        <option value="CLP" selected>CLP</option>
+        <option value="ARS">ARS</option>
+        <option value="MXN">MXN</option>
+        <option value="COP">COP</option>
+        <option value="PEN">PEN</option>
+        <option value="EUR">EUR</option>
+        <option value="UYU">UYU</option>
+        <option value="PYG">PYG</option>
+        <option value="BOB">BOB</option>
+        <option value="BRL">BRL</option>
+        <option value="USD">USD</option>
+        <option value="VES">VES</option>
+        <option value="CRC">CRC</option>
+        <option value="PAB">PAB</option>
+        <option value="GTQ">GTQ</option>
+        <option value="DOP">DOP</option>
+      </select>
     </div>
   </div>
 
@@ -184,180 +156,108 @@ select {
 <div class="toast" id="toast"></div>
 
 <script>
+window.onerror = function(m) {
+  var s = document.getElementById("subtitle");
+  if (s) s.textContent = "Error JS: " + m;
+};
 (function() {
-  const $ = id => document.getElementById(id);
-  const KEY = "iva_chile_v1", MAX = 20;
+  var $ = function(id) { return document.getElementById(id); };
+  var KEY = "iva_chile_v1";
+  var state = { tasa: 19, cur: "CLP", locale: "es-CL", decimals: 2, modo: "con", history: [], theme: "auto", countryVal: "CL|19|CLP|es-CL" };
 
-  const COUNTRIES = [
-    { code: "CL", name: "🇨🇱 Chile", rate: 19, cur: "CLP", locale: "es-CL" },
-    { code: "AR", name: "🇦🇷 Argentina", rate: 21, cur: "ARS", locale: "es-AR" },
-    { code: "MX", name: "🇲🇽 México", rate: 16, cur: "MXN", locale: "es-MX" },
-    { code: "CO", name: "🇨🇴 Colombia", rate: 19, cur: "COP", locale: "es-CO" },
-    { code: "PE", name: "🇵🇪 Perú", rate: 18, cur: "PEN", locale: "es-PE" },
-    { code: "ES", name: "🇪🇸 España", rate: 21, cur: "EUR", locale: "es-ES" },
-    { code: "UY", name: "🇺🇾 Uruguay", rate: 22, cur: "UYU", locale: "es-UY" },
-    { code: "PY", name: "🇵🇾 Paraguay", rate: 10, cur: "PYG", locale: "es-PY" },
-    { code: "BO", name: "🇧🇴 Bolivia", rate: 13, cur: "BOB", locale: "es-BO" },
-    { code: "BR", name: "🇧🇷 Brasil", rate: 17, cur: "BRL", locale: "pt-BR" },
-    { code: "EC", name: "🇪🇨 Ecuador", rate: 15, cur: "USD", locale: "es-EC" },
-    { code: "VE", name: "🇻🇪 Venezuela", rate: 16, cur: "VES", locale: "es-VE" },
-    { code: "CR", name: "🇨🇷 Costa Rica", rate: 13, cur: "CRC", locale: "es-CR" },
-    { code: "PA", name: "🇵🇦 Panamá", rate: 7, cur: "PAB", locale: "es-PA" },
-    { code: "GT", name: "🇬🇹 Guatemala", rate: 12, cur: "GTQ", locale: "es-GT" },
-    { code: "DO", name: "🇩🇴 Rep. Dominicana", rate: 18, cur: "DOP", locale: "es-DO" },
-    { code: "US", name: "🇺🇸 EE.UU. (ref. 7%)", rate: 7, cur: "USD", locale: "en-US" },
-    { code: "OTRO", name: "🌐 Personalizado", rate: 19, cur: "USD", locale: "es-CL" }
-  ];
-  const CURRENCIES = ["CLP","ARS","MXN","COP","PEN","EUR","UYU","PYG","BOB","BRL","USD","VES","CRC","PAB","GTQ","DOP"];
-
-  let sysDark = location.search.indexOf("sysdark=1") >= 0;
-
-  let state = (() => {
-    const base = { countryCode: "CL", tasa: 19, cur: "CLP", locale: "es-CL", decimals: 2, modo: "con", history: [], theme: "auto" };
-    try {
-      const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && typeof s === "object") {
-        return Object.assign(base, {
-          countryCode: typeof s.countryCode === "string" ? s.countryCode : "CL",
-          tasa: typeof s.tasa === "number" ? s.tasa : 19,
-          cur: typeof s.cur === "string" ? s.cur : "CLP",
-          locale: typeof s.locale === "string" ? s.locale : "es-CL",
-          decimals: typeof s.decimals === "number" ? s.decimals : 2,
-          modo: s.modo === "sin" ? "sin" : "con",
-          history: Array.isArray(s.history) ? s.history : [],
-          theme: s.theme === "dark" || s.theme === "light" ? s.theme : "auto"
-        });
+  try {
+    var s = JSON.parse(localStorage.getItem(KEY));
+    if (s && typeof s === "object") {
+      if (typeof s.tasa === "number") state.tasa = s.tasa;
+      if (typeof s.cur === "string") state.cur = s.cur;
+      if (typeof s.locale === "string") state.locale = s.locale;
+      if (typeof s.decimals === "number") state.decimals = s.decimals;
+      if (s.modo === "sin") state.modo = "sin";
+      if (Array.isArray(s.history)) state.history = s.history;
+      if (s.theme === "dark" || s.theme === "light" || s.theme === "auto") state.theme = s.theme;
+      if (typeof s.countryVal === "string") state.countryVal = s.countryVal;
+      else if (typeof s.countryCode === "string") {
+        var opts = $("country").options;
+        for (var i = 0; i < opts.length; i++) {
+          if (opts[i].value.indexOf(s.countryCode + "|") === 0) { state.countryVal = opts[i].value; break; }
+        }
       }
-    } catch(e) {}
-    return base;
-  })();
+    }
+  } catch(e) {}
 
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
-
-  let toastTimer;
-  function showToast(msg) {
-    const t = $("toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+  function clampDec(n) { n = parseInt(n, 10); return isNaN(n) ? 2 : Math.max(0, Math.min(6, n)); }
+  function parseNum(str) {
+    var s = (str || "").trim().replace(/\s/g, "").replace(/\$/g, "");
+    if (!s) return NaN;
+    var c = s.indexOf(",") > -1, d = s.indexOf(".") > -1;
+    if (c && d) {
+      if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+      else s = s.replace(/,/g, "");
+    } else if (c) {
+      s = (s.match(/,/g) || []).length === 1 ? s.replace(",", ".") : s.replace(/,/g, "");
+    } else if (d) {
+      if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, "");
+    }
+    var n = parseFloat(s);
+    return isNaN(n) ? NaN : n;
   }
-
-  function clampDec(n) {
-    n = parseInt(n, 10);
-    if (isNaN(n)) return 2;
-    return Math.max(0, Math.min(6, n));
-  }
-  function getFormatter() {
-    const dec = clampDec(state.decimals);
+  function fmtMoney(n) {
+    var dec = clampDec(state.decimals);
     try {
       return new Intl.NumberFormat(state.locale || "es-CL", {
-        style: "currency",
-        currency: state.cur || "CLP",
-        minimumFractionDigits: dec,
-        maximumFractionDigits: dec
-      });
+        style: "currency", currency: state.cur || "CLP",
+        minimumFractionDigits: dec, maximumFractionDigits: dec
+      }).format(n);
     } catch(e) {
       return new Intl.NumberFormat("es-CL", {
         style: "currency", currency: "CLP",
         minimumFractionDigits: dec, maximumFractionDigits: dec
-      });
+      }).format(n);
     }
   }
 
-  function isDarkNow() {
-    return state.theme === "dark" || (state.theme === "auto" && (sysDark || matchMedia("(prefers-color-scheme: dark)").matches));
-  }
+  var sysDark = location.search.indexOf("sysdark=1") >= 0;
+  function isDark() { return state.theme === "dark" || (state.theme === "auto" && (sysDark || matchMedia("(prefers-color-scheme: dark)").matches)); }
   function applyTheme() {
-    const root = document.documentElement;
-    const d = isDarkNow();
+    var root = document.documentElement, d = isDark();
     if (state.theme === "auto") root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", d ? "dark" : "light");
     $("themeBtn").textContent = d ? "☀️" : "🌙";
     if (window.AndroidBridge && window.AndroidBridge.setTheme) window.AndroidBridge.setTheme(d);
   }
   window.setSystemDark = function(d) { sysDark = !!d; if (state.theme === "auto") applyTheme(); };
-  $("themeBtn").addEventListener("click", () => {
-    const d = isDarkNow();
+  $("themeBtn").addEventListener("click", function() {
+    var d = isDark();
     state.theme = d ? "light" : "dark";
     save(); applyTheme();
-    showToast("Tema: " + (d ? "Claro" : "Oscuro"));
+    toast("Tema: " + (d ? "Claro" : "Oscuro"));
   });
 
-  function parseMonto(str) {
-    let s = (str || "").trim().replace(/\s/g, "").replace(/\$/g, "");
-    if (!s) return NaN;
-    const hasComma = s.includes(","), hasDot = s.includes(".");
-    if (hasComma && hasDot) {
-      const lc = s.lastIndexOf(","), ld = s.lastIndexOf(".");
-      if (lc > ld) s = s.replace(/\./g, "").replace(",", ".");
-      else s = s.replace(/,/g, "");
-    } else if (hasComma) {
-      const count = (s.match(/,/g) || []).length;
-      s = (count === 1) ? s.replace(",", ".") : s.replace(/,/g, "");
-    } else if (hasDot) {
-      const count = (s.match(/\./g) || []).length;
-      if (count > 1) s = s.replace(/\./g, "");
-    }
-    const n = parseFloat(s);
-    return isNaN(n) ? NaN : n;
-  }
-
-  function populateSelects() {
-    const cSel = $("country");
-    COUNTRIES.forEach(c => {
-      const o = document.createElement("option");
-      o.value = c.code;
-      o.textContent = c.name + " (" + c.rate + "%)";
-      cSel.appendChild(o);
-    });
-    const curSel = $("currency");
-    CURRENCIES.forEach(cur => {
-      const o = document.createElement("option");
-      o.value = cur;
-      o.textContent = cur;
-      curSel.appendChild(o);
-    });
-  }
-
-  function countryByCode(code) {
-    return COUNTRIES.find(c => c.code === code) || COUNTRIES[0];
-  }
-
-  function syncUIFromState() {
-    const c = countryByCode(state.countryCode);
-    $("country").value = c.code;
-    if (!CURRENCIES.includes(state.cur)) state.cur = c.cur;
-    $("currency").value = state.cur;
-    $("rate").value = String(state.tasa).replace(".", ",");
-    $("decimals").value = String(clampDec(state.decimals));
-    $("modeCon").classList.toggle("active", state.modo === "con");
-    $("modeSin").classList.toggle("active", state.modo === "sin");
-    $("amount").placeholder = state.modo === "con" ? "11900 o 11900,50" : "10000 o 10000,50";
+  var tTimer;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(tTimer); tTimer = setTimeout(function() { t.classList.remove("show"); }, 1800);
   }
 
   function calcular() {
-    const amount = parseMonto($("amount").value);
-    let tasa = parseMonto($("rate").value);
+    var amount = parseNum($("amount").value);
+    var tasa = parseNum($("rate").value);
     if (isNaN(tasa) || tasa < 0 || tasa > 100) tasa = 19;
     $("ivaLabel").textContent = "IVA (" + String(tasa).replace(".", ",") + "%)";
     if (isNaN(amount) || amount < 0) {
-      $("rNeto").textContent = "—";
-      $("rIva").textContent = "—";
-      $("rTotal").textContent = "—";
+      $("rNeto").textContent = "—"; $("rIva").textContent = "—"; $("rTotal").textContent = "—";
       return;
     }
-    const f = 1 + tasa / 100;
-    let neto, iva, total;
+    var f = 1 + tasa / 100, neto, iva, total;
     if (state.modo === "con") { neto = amount / f; iva = amount - neto; total = amount; }
     else { neto = amount; iva = amount * tasa / 100; total = amount + iva; }
-    const fmt = getFormatter();
-    $("rNeto").textContent = fmt.format(neto);
-    $("rIva").textContent = fmt.format(iva);
-    $("rTotal").textContent = fmt.format(total);
-
-    clearTimeout(calcular._t);
-    calcular._t = setTimeout(saveHist, 1500);
-
+    $("rNeto").textContent = fmtMoney(neto);
+    $("rIva").textContent = fmtMoney(iva);
+    $("rTotal").textContent = fmtMoney(total);
+    clearTimeout(calcular._t); calcular._t = setTimeout(saveHist, 1500);
     clearTimeout(calcular._w);
-    calcular._w = setTimeout(() => {
+    calcular._w = setTimeout(function() {
       if (window.AndroidBridge && window.AndroidBridge.updateWidget && $("rNeto").textContent !== "—") {
         window.AndroidBridge.updateWidget($("rNeto").textContent, $("rIva").textContent, $("rTotal").textContent);
       }
@@ -365,48 +265,51 @@ select {
   }
 
   function saveHist() {
-    const amount = parseMonto($("amount").value);
-    if (isNaN(amount) || amount < 0) return;
-    if ($("rNeto").textContent === "—") return;
-    let tasa = parseMonto($("rate").value);
+    var amount = parseNum($("amount").value);
+    if (isNaN(amount) || amount < 0 || $("rNeto").textContent === "—") return;
+    var tasa = parseNum($("rate").value);
     if (isNaN(tasa) || tasa < 0 || tasa > 100) tasa = 19;
-    const entry = {
+    var entry = {
       amount: amount, tasa: tasa, modo: state.modo,
       neto: $("rNeto").textContent, iva: $("rIva").textContent, total: $("rTotal").textContent,
-      countryCode: state.countryCode, cur: state.cur, locale: state.locale, decimals: clampDec(state.decimals)
+      countryVal: state.countryVal, cur: state.cur, locale: state.locale, decimals: clampDec(state.decimals)
     };
-    const last = state.history[0];
+    var last = state.history[0];
     if (last && last.amount === entry.amount && last.tasa === entry.tasa && last.modo === entry.modo && last.cur === entry.cur && last.decimals === entry.decimals) return;
     state.history.unshift(entry);
-    if (state.history.length > MAX) state.history.length = MAX;
+    if (state.history.length > 20) state.history.length = 20;
     save(); renderHist();
   }
 
   function renderHist() {
-    const list = $("historyList");
-    list.innerHTML = "";
+    var list = $("historyList"); list.innerHTML = "";
     if (state.history.length === 0) { $("historyEmpty").style.display = "block"; return; }
     $("historyEmpty").style.display = "none";
-    state.history.forEach(e => {
-      const div = document.createElement("div");
+    state.history.forEach(function(e) {
+      var div = document.createElement("div");
       div.className = "history-item";
-      const c = countryByCode(e.countryCode || "CL");
-      const flag = c.name.split(" ")[0];
-      const cur = e.cur || "CLP";
-      const dec = typeof e.decimals === "number" ? e.decimals : 2;
-      div.innerHTML = '<div class="hi-header">' + flag + " " + (e.modo === "con" ? "Con IVA" : "Sin IVA") + " → " + e.amount + " (" + String(e.tasa).replace(".", ",") + "% • " + cur + " • " + dec + " dec)</div>" +
+      var cv = e.countryVal || "CL|19|CLP|es-CL";
+      var code = cv.split("|")[0];
+      var flag = code === "CL" ? "🇨🇱" : code === "AR" ? "🇦🇷" : code === "MX" ? "🇲🇽" : code === "ES" ? "🇪🇸" : code === "BR" ? "🇧🇷" : "🌎";
+      var dec = typeof e.decimals === "number" ? e.decimals : 2;
+      div.innerHTML = '<div class="hi-header">' + flag + " " + (e.modo === "con" ? "Con IVA" : "Sin IVA") + " → " + e.amount + " (" + String(e.tasa).replace(".", ",") + "% • " + (e.cur || "CLP") + " • " + dec + " dec)</div>" +
         '<div class="hi-detail">Neto: ' + e.neto + " • IVA: " + e.iva + " • Total: " + e.total + "</div>";
-      div.addEventListener("click", () => {
-        if (e.countryCode) state.countryCode = e.countryCode;
-        if (e.cur) state.cur = e.cur;
-        if (e.locale) state.locale = e.locale;
-        if (typeof e.decimals === "number") state.decimals = e.decimals;
-        if (typeof e.tasa === "number") state.tasa = e.tasa;
-        $("rate").value = String(e.tasa).replace(".", ",");
+      div.addEventListener("click", function() {
+        state.countryVal = cv;
+        state.cur = e.cur || "CLP";
+        state.locale = e.locale || "es-CL";
+        state.decimals = typeof e.decimals === "number" ? e.decimals : 2;
+        state.tasa = typeof e.tasa === "number" ? e.tasa : 19;
+        state.modo = e.modo === "sin" ? "sin" : "con";
+        $("country").value = state.countryVal;
+        $("currency").value = state.cur;
+        $("decimals").value = String(clampDec(state.decimals));
+        $("rate").value = String(state.tasa).replace(".", ",");
         $("amount").value = e.amount;
-        setMode(e.modo);
-        syncUIFromState();
-        calcular();
+        $("modeCon").classList.toggle("active", state.modo === "con");
+        $("modeSin").classList.toggle("active", state.modo === "sin");
+        $("amount").placeholder = state.modo === "con" ? "11900 o 11900,50" : "10000 o 10000,50";
+        save(); calcular();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       list.appendChild(div);
@@ -421,69 +324,94 @@ select {
     calcular();
   }
 
-  // Eventos
-  $("country").addEventListener("change", () => {
-    const c = countryByCode($("country").value);
-    state.countryCode = c.code;
-    state.tasa = c.rate;
-    state.cur = c.cur;
-    state.locale = c.locale;
-    save();
-    syncUIFromState();
-    calcular();
+  $("country").addEventListener("change", function() {
+    var v = $("country").value.split("|");
+    state.countryVal = $("country").value;
+    if (v[0] !== "OTRO") {
+      state.tasa = parseFloat(v[1]) || 19;
+      state.cur = v[2] || "CLP";
+      state.locale = v[3] || "es-CL";
+      $("rate").value = String(state.tasa).replace(".", ",");
+      $("currency").value = state.cur;
+    }
+    save(); calcular();
   });
 
-  $("currency").addEventListener("change", () => {
-    state.cur = $("currency").value;
-    save();
-    calcular();
+  $("currency").addEventListener("change", function() {
+    state.cur = $("currency").value; save(); calcular();
   });
 
-  $("decimals").addEventListener("change", () => {
-    state.decimals = clampDec($("decimals").value);
-    save();
-    calcular();
+  $("decimals").addEventListener("change", function() {
+    state.decimals = clampDec($("decimals").value); save(); calcular();
   });
 
-  $("rate").addEventListener("input", () => {
-    const t = parseMonto($("rate").value);
+  $("rate").addEventListener("input", function() {
+    var t = parseNum($("rate").value);
     if (!isNaN(t) && t >= 0 && t <= 100) {
       state.tasa = t;
-      const c = countryByCode(state.countryCode);
-      if (c && Math.abs(c.rate - t) > 0.0001) state.countryCode = "OTRO";
-      $("country").value = state.countryCode;
+      var v = $("country").value.split("|");
+      if (v[0] !== "OTRO" && Math.abs(parseFloat(v[1]) - t) > 0.0001) {
+        var opts = $("country").options;
+        for (var i = 0; i < opts.length; i++) {
+          if (opts[i].value.indexOf("OTRO|") === 0) { state.countryVal = opts[i].value; $("country").value = state.countryVal; break; }
+        }
+      }
       save();
     }
     calcular();
   });
 
-  $("modeCon").addEventListener("click", () => setMode("con"));
-  $("modeSin").addEventListener("click", () => setMode("sin"));
+  $("modeCon").addEventListener("click", function() { setMode("con"); });
+  $("modeSin").addEventListener("click", function() { setMode("sin"); });
   $("amount").addEventListener("input", calcular);
 
-  async function copyText(t) {
+  function copyText(t) {
     if (!t || t === "—") return;
-    try {
-      if (navigator.clipboard) await navigator.clipboard.writeText(t);
-      else {
-        const ta = document.createElement("textarea");
-        ta.value = t; document.body.appendChild(ta);
-        ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
-      }
-      showToast("Copiado: " + t);
-    } catch(e) { showToast("No se pudo copiar"); }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(t).then(function() { toast("Copiado: " + t); }, function() { toast("No se pudo copiar"); });
+    } else {
+      var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      toast("Copiado: " + t);
+    }
   }
-  ["rNeto", "rIva", "rTotal"].forEach(id => $(id).addEventListener("click", () => copyText($(id).textContent)));
+  ["rNeto", "rIva", "rTotal"].forEach(function(id) {
+    $(id).addEventListener("click", function() { copyText($(id).textContent); });
+  });
 
-  $("clearBtn").addEventListener("click", () => { $("amount").value = ""; calcular(); $("amount").focus(); });
+  $("clearBtn").addEventListener("click", function() {
+    $("amount").value = ""; calcular(); $("amount").focus();
+  });
 
-  $("shareBtn").addEventListener("click", async () => {
-    if ($("rNeto").textContent === "—") { showToast("Ingresa un monto primero"); return; }
-    const c = countryByCode(state.countryCode);
-    const msg = "🧾 Cálculo IVA\nPaís: " + c.name +
+  $("shareBtn").addEventListener("click", function() {
+    if ($("rNeto").textContent === "—") { toast("Ingresa un monto primero"); return; }
+    var countryName = $("country").options[$("country").selectedIndex].text;
+    var msg = "🧾 Cálculo IVA\nPaís: " + countryName +
       "\nMoneda: " + state.cur + " • Decimales: " + clampDec(state.decimals) +
       "\nMonto (" + (state.modo === "con" ? "CON IVA" : "SIN IVA") + "): " + $("amount").value +
       "\nTasa: " + $("rate").value + "%" +
       "\n─────────────\nNeto: " + $("rNeto").textContent +
       "\nIVA: " + $("rIva").textContent +
-      "\nTotal: " + $("rT
+      "\nTotal: " + $("rTotal").textContent +
+      "\n— Calculadora IVA MultiPaís 🌎";
+    if (window.AndroidBridge && window.AndroidBridge.share) window.AndroidBridge.share(msg);
+    else if (navigator.share) { navigator.share({ title: "IVA MultiPaís", text: msg }).catch(function(){}); }
+    else copyText(msg);
+  });
+
+  // Inicializar
+  $("country").value = state.countryVal;
+  $("currency").value = state.cur;
+  $("decimals").value = String(clampDec(state.decimals));
+  $("rate").value = String(state.tasa).replace(".", ",");
+  $("modeCon").classList.toggle("active", state.modo === "con");
+  $("modeSin").classList.toggle("active", state.modo === "sin");
+  $("amount").placeholder = state.modo === "con" ? "11900 o 11900,50" : "10000 o 10000,50";
+  applyTheme();
+  renderHist();
+  calcular();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function() { if (state.theme === "auto") applyTheme(); });
+})();
+</script>
+</body>
+</html>
