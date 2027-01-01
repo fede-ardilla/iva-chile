@@ -22,9 +22,10 @@ select{width:100%;padding:10px 8px;border-radius:8px;border:1px solid var(--bd);
 .mode-toggle{display:flex;background:var(--in);border-radius:12px;padding:4px;margin-bottom:12px}
 .mode-toggle button{flex:1;background:transparent;border:none;color:var(--tx);padding:10px;font-size:14px;border-radius:8px;cursor:pointer;font-family:inherit}
 .mode-toggle button.active{background:var(--card);color:var(--dk);font-weight:600}
-.rate-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;flex-wrap:wrap}
-.rate-row input{width:64px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--dk);font-size:16px;text-align:center;font-family:inherit}
-.rate-spacer{margin-left:auto;font-size:12px;color:var(--sec)}
+.rate-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;flex-wrap:nowrap}
+.rate-row input{width:64px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--dk);font-size:16px;text-align:center;font-family:inherit;flex:0 0 64px}
+.rate-row select{width:64px;padding:8px 4px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--dk);font-size:16px;text-align:center;font-family:inherit;outline:none;flex:0 0 64px}
+.rate-spacer{margin-left:auto;font-size:12px;color:var(--sec);white-space:nowrap}
 .amount-input{width:100%;padding:20px;font-size:30px;text-align:center;border-radius:12px;border:2px solid var(--sec);background:var(--in);color:var(--tx);font-weight:600;outline:none;margin-bottom:12px;font-family:inherit}
 .amount-input::placeholder{color:var(--sec);opacity:.6;font-size:16px;font-weight:400}
 .btn-row{display:flex;gap:12px;margin-bottom:20px}
